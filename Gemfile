@@ -8,8 +8,11 @@ gemspec
 gem "google-cloud-storage", "~> 1.56"
 gem "google-cloud-firestore", "~> 3.0"
 gem "google-cloud-secret_manager", "~> 2.0.2"
-gem "json", "< 3"
-gem "cgi", ">= 0.3.5"
+# Firestore uses CGI.escapeURIComponent, which the default CGI in Ruby 3.0 lacks.
+gem "cgi", ">= 0.3.5" if RUBY_VERSION.start_with?("3.0.")
+
+# multi_json 1.19.1, selected on Ruby 3.0/3.1, is incompatible with json 3.
+gem "json", "< 3" if RUBY_VERSION.start_with?("3.0.", "3.1.")
 
 gem "rake", "~> 13.0"
 gem "minitest", "~> 5.16"

@@ -78,9 +78,19 @@ gem "bindan"
 gem "google-cloud-storage"
 gem "google-cloud-firestore"
 gem "google-cloud-secret_manager"
+
+# Firestore uses CGI.escapeURIComponent, which Ruby 3.0 does not ship with.
+gem "cgi", ">= 0.3.5" if RUBY_VERSION.start_with?("3.0.")
+
+# On Ruby 3.0/3.1, SDK dependencies can resolve to multi_json 1.19.1,
+# whose JSON adapter is incompatible with json 3 (for example, with Storage).
+gem "json", "< 3" if RUBY_VERSION.start_with?("3.0.", "3.1.")
 ```
 
-and
+Install only the SDKs you use. The `cgi` entry is only needed for Firestore on
+Ruby 3.0. Keep the `json` constraint on Ruby 3.0/3.1 if your SDK bundle uses
+`multi_json` 1.19.1. Bindan's [Gemfile](Gemfile) applies these compatibility
+constraints when running the integration tests.
 
 ```ruby
 require "bindan"
