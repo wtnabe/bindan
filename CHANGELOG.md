@@ -1,3 +1,8 @@
+## [0.2.2] - 2026-11-29
+
+- (docs) Document the `cgi` requirement for Firestore on Ruby 3.0 and the `json` compatibility constraint for SDK bundles using `multi_json` 1.19.1 on Ruby 3.0–3.1.
+- (chore) Apply those Ruby-specific constraints in Bindan's Gemfile for the existing CI matrix.
+
 ## [0.2.1] - 2026-11-15
 
 - (feat) Add `Bindan::SecretManagerHelper` and `bindan-secret-update` to add Secret Manager versions from exact file bytes or a known-good numerical version. The helper also retrieves the last created version regardless of its state.
